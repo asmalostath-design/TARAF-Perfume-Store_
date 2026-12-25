@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/taraf_background"
+    android:layoutDirection="ltr"
+    tools:context=".MainActivity">
+
+    <!-- TARAF Logo -->
+
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="150dp"
+        android:layout_height="105dp"
+        android:layout_marginTop="12dp"
+        android:src="@drawable/taraf_logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/logo_description"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Application Name -->
+
+    <TextView
+        android:id="@+id/tvAppName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/taraf_text"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:fontFamily="serif"
+        android:letterSpacing="0.18"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Decorative Line Left -->
+
+    <View
+        android:id="@+id/lineLeft"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="14dp"
+        android:background="@color/taraf_primary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/tvAppName"
+        app:layout_constraintTop_toTopOf="@id/tvAppName"
+        app:layout_constraintBottom_toBottomOf="@id/tvAppName" />
+
+    <!-- Decorative Line Right -->
+
+    <View
+        android:id="@+id/lineRight"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="32dp"
+        android:background="@color/taraf_primary"
+        app:layout_constraintStart_toEndOf="@id/tvAppName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvAppName"
+        app:layout_constraintBottom_toBottomOf="@id/tvAppName" />
+
+    <!-- List View Button -->
+
+    <ImageButton
+        android:id="@+id/btnList"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_button_primary"
+        android:src="@drawable/ic_list"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/list_view"
+        app:layout_constraintTop_toBottomOf="@id/tvAppName"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Grid View Button -->
+
+    <ImageButton
+        android:id="@+id/btnGrid"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_button_primary"
+        android:src="@drawable/ic_grid"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/grid_view"
+        app:layout_constraintStart_toEndOf="@id/btnList"
+        app:layout_constraintTop_toTopOf="@id/btnList" />
+
+    <!-- Search Field -->
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_input"
+        android:hint="@string/search_perfumes"
+        android:textColor="@color/taraf_text"
+        android:textColorHint="@color/taraf_hint"
+        android:textSize="14sp"
+        android:inputType="text"
+        android:singleLine="true"
+        android:imeOptions="actionSearch"
+        android:drawableEnd="@drawable/ic_search"
+        android:drawablePadding="6dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        app:layout_constraintStart_toEndOf="@id/btnGrid"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnGrid" />
+
+    <!-- Perfumes RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPerfumes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="12dp"
+        android:clipToPadding="false"
+        android:scrollbars="vertical"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="2"
+        app:layout_constraintTop_toBottomOf="@id/etSearch"
+        app:layout_constraintBottom_toTopOf="@id/btnAddPerfume"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_perfume_grid"
+        tools:itemCount="4" />
+
+    <!-- Empty List Message -->
+
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/no_perfumes"
+        android:textColor="@color/taraf_text_secondary"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/rvPerfumes"
+        app:layout_constraintBottom_toBottomOf="@id/rvPerfumes"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Add Perfume Button -->
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAddPerfume"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_button_primary"
+        android:text="@string/add_perfume"
+        android:textColor="@color/taraf_white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:fontFamily="serif"
+        android:drawableStart="@drawable/ic_add"
+        android:drawablePadding="8dp"
+        android:gravity="center"
+        app:backgroundTint="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

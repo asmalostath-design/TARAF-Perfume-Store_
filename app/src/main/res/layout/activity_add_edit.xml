@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/taraf_background"
+    android:layoutDirection="ltr"
+    tools:context=".AddEditActivity">
+
+    <!-- Top Bar -->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/addEditToolbar"
+        android:layout_width="0dp"
+        android:layout_height="65dp"
+        android:background="@color/taraf_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Back Button -->
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Screen Title -->
+
+        <TextView
+            android:id="@+id/tvAddEditTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="56dp"
+            android:text="@string/add_perfume"
+            android:textColor="@color/taraf_white"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable Form -->
+
+    <ScrollView
+        android:id="@+id/addEditScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintTop_toBottomOf="@id/addEditToolbar"
+        app:layout_constraintBottom_toTopOf="@id/btnSave"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <!-- Image and Change Photo Button -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+
+                <!-- Perfume Image -->
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="155dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/taraf_card">
+
+                    <ImageView
+                        android:id="@+id/imgSelectedPerfume"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_image"
+                        android:contentDescription="@string/perfume_image"
+                        tools:src="@drawable/perfume_rose" />
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Change Photo Button -->
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnChangePhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:background="@drawable/bg_button_outline"
+                    android:text="@string/change_photo"
+                    android:textColor="@color/taraf_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:fontFamily="serif"
+                    android:drawableStart="@drawable/ic_image"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    app:backgroundTint="@null" />
+
+            </LinearLayout>
+
+            <!-- Perfume Name -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfume_name"
+                    android:textColor="@color/taraf_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"
+                    android:labelFor="@id/etName" />
+
+                <EditText
+                    android:id="@+id/etName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="@string/hint_name"
+                    android:textColor="@color/taraf_text"
+                    android:textColorHint="@color/taraf_hint"
+                    android:textSize="16sp"
+                    android:inputType="textCapWords"
+                    android:singleLine="true"
+                    android:imeOptions="actionNext"
+                    android:maxLength="60"
+                    tools:text="Rose" />
+
+            </LinearLayout>
+
+            <!-- Perfume Price -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfume_price"
+                    android:textColor="@color/taraf_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"
+                    android:labelFor="@id/etPrice" />
+
+                <EditText
+                    android:id="@+id/etPrice"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="@string/hint_price"
+                    android:textColor="@color/taraf_text"
+                    android:textColorHint="@color/taraf_hint"
+                    android:textSize="16sp"
+                    android:inputType="numberDecimal"
+                    android:singleLine="true"
+                    android:maxLength="10"
+                    android:imeOptions="actionNext"
+                    tools:text="45" />
+
+            </LinearLayout>
+
+            <!-- Perfume Size -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/size"
+                    android:textColor="@color/taraf_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"
+                    android:labelFor="@id/spSize" />
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:padding="0dp">
+
+                    <Spinner
+                        android:id="@+id/spSize"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:entries="@array/perfume_sizes"
+                        android:spinnerMode="dropdown"
+                        android:popupBackground="@color/taraf_white"
+                        android:theme="@style/ThemeOverlay.AppCompat.Light" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- Perfume Category -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/category"
+                    android:textColor="@color/taraf_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"
+                    android:labelFor="@id/spCategory" />
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:padding="0dp">
+
+                    <Spinner
+                        android:id="@+id/spCategory"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:entries="@array/perfume_categories"
+                        android:spinnerMode="dropdown"
+                        android:popupBackground="@color/taraf_white"
+                        android:theme="@style/ThemeOverlay.AppCompat.Light" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- Description Title -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/description"
+                android:textColor="@color/taraf_text"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="serif"
+                android:labelFor="@id/etDescription" />
+
+            <!-- Description Field -->
+
+            <EditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="120dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/hint_description"
+                android:textColor="@color/taraf_text"
+                android:textColorHint="@color/taraf_hint"
+                android:textSize="16sp"
+                android:inputType="textMultiLine|textCapSentences"
+                android:gravity="top|start"
+                android:padding="14dp"
+                android:minLines="4"
+                android:maxLength="500"
+                tools:text="Damask rose with a hint of musk." />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Save Button -->
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSave"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_button_primary"
+        android:text="@string/save_perfume"
+        android:textColor="@color/taraf_white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:fontFamily="serif"
+        android:drawableStart="@drawable/ic_save"
+        android:drawablePadding="8dp"
+        android:gravity="center"
+        app:backgroundTint="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

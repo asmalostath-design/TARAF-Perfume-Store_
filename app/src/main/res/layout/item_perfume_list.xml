@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/taraf_card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="120dp">
+
+        <!-- Perfume Image -->
+
+        <ImageView
+            android:id="@+id/imgPerfume"
+            android:layout_width="115dp"
+            android:layout_height="120dp"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:src="@drawable/perfume_rose" />
+
+        <!-- Perfume Name -->
+
+        <TextView
+            android:id="@+id/tvPerfumeName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="10dp"
+            android:textColor="@color/taraf_text"
+            android:textStyle="bold"
+            android:textSize="22sp"
+            android:fontFamily="serif"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintStart_toEndOf="@id/imgPerfume"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Rose" />
+
+        <!-- Perfume Category -->
+
+        <TextView
+            android:id="@+id/tvPerfumeCategory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="10dp"
+            android:textColor="@color/taraf_text_secondary"
+            android:textSize="15sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintTop_toBottomOf="@id/tvPerfumeName"
+            app:layout_constraintStart_toStartOf="@id/tvPerfumeName"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Floral" />
+
+        <!-- Perfume Price -->
+
+        <TextView
+            android:id="@+id/tvPerfumePrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/taraf_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            app:layout_constraintTop_toBottomOf="@id/tvPerfumeCategory"
+            app:layout_constraintStart_toStartOf="@id/tvPerfumeName"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0"
+            tools:text="$45" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

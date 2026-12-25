@@ -1,0 +1,57 @@
+<resources>
+
+    <string name="app_name">TARAF</string>
+
+    <!-- Home Screen -->
+    <string name="search_perfumes">Search perfumes</string>
+    <string name="add_perfume">Add Perfume</string>
+    <string name="grid_view">Grid View</string>
+    <string name="list_view">List View</string>
+    <string name="logo_description">TARAF Logo</string>
+    <string name="no_perfumes">No perfumes found</string>
+    <!-- Perfume Details Screen -->
+
+    <string name="perfume_details">Perfume Details</string>
+    <string name="back">Back</string>
+    <string name="perfume_image">Perfume Image</string>
+    <string name="edit_perfume">Edit Perfume</string>
+    <string name="delete_perfume">Delete Perfume</string>
+    <string name="call_us">Call Us</string>
+    <string name="description">Description</string>
+    <string name="category">Category</string>
+    <string name="size">Size</string>
+    <!-- Add and Edit Perfume Screen -->
+
+    <string name="perfume_name">Name</string>
+    <string name="perfume_price">Price</string>
+    <string name="change_photo">Change Photo</string>
+    <string name="save_perfume">Save Perfume</string>
+    <string name="save_changes">Save Changes</string>
+
+    <string name="hint_name">Enter perfume name</string>
+    <string name="hint_price">Enter price</string>
+    <string name="hint_description">Enter perfume description</string>
+
+    <!-- Perfume Sizes -->
+
+    <string-array name="perfume_sizes">
+        <item>30 ml</item>
+        <item>50 ml</item>
+        <item>75 ml</item>
+        <item>100 ml</item>
+        <item>150 ml</item>
+        <item>200 ml</item>
+    </string-array>
+
+    <!-- Perfume Categories -->
+
+    <string-array name="perfume_categories">
+        <item>Floral</item>
+        <item>Woody</item>
+        <item>Oriental</item>
+        <item>Fresh</item>
+        <item>Fruity</item>
+        <item>Musky</item>
+        <item>Amber</item>
+    </string-array>
+</resources>
