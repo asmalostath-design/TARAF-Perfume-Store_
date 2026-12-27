@@ -161,9 +161,6 @@ Download the Android application from the following link:
 
 [Download TARAF APK](apk/TARAF.apk)
 
-## 🎥 Project Demonstration
-
-[Watch the Project Video](YOUR_VIDEO_LINK)
 
 ## 🎓 Academic Information
 
