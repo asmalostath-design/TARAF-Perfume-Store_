@@ -88,7 +88,13 @@ com.example.taraf
 ├── PerfumeRepository.java
 └── PerfumeViewModel.java
 ```
+## 🎥 Project Demonstration
 
+Watch the full demonstration of the TARAF Perfume Store application,
+including its features, user interface, database implementation,
+and application architecture.
+
+### ▶️ [Watch the Project Video on YouTube](https://youtu.be/rXXTw9O2yKg)
 ## 📲 Application Screens
 
 ### 1. Home Screen
